@@ -1,0 +1,9 @@
+﻿.env
+data/incidents.db
+data/agent.log
+data/analyst_profiles.json
+agent_traces.log
+__pycache__/
+*.pyc
+~$*
+*.tmp

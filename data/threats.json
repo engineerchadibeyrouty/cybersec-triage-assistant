@@ -1,0 +1,100 @@
+{
+  "threats": [
+    {
+      "id": "T001",
+      "type": "Brute Force",
+      "keywords": ["failed login", "failed ssh", "failed logins", "login attempt", "login attempts", "multiple login", "multiple login attempts", "wrong password", "authentication failure", "ssh login", "brute force", "failed authentication"],
+      "severity": "High",
+      "risk_score": 8,
+      "containment_steps": [
+        "Block the source IP immediately",
+        "Lock the targeted account temporarily",
+        "Enable multi-factor authentication",
+        "Review authentication logs for the past 24 hours"
+      ],
+      "escalate": true
+    },
+    {
+      "id": "T002",
+      "type": "Port Scan",
+      "keywords": ["port scan", "nmap", "scanning", "open ports", "probe"],
+      "severity": "Medium",
+      "risk_score": 5,
+      "containment_steps": [
+        "Block the source IP at the firewall",
+        "Review which ports are exposed publicly",
+        "Enable port scan detection alerts"
+      ],
+      "escalate": false
+    },
+    {
+      "id": "T003",
+      "type": "DoS Attack",
+      "keywords": ["denial of service", "dos", "flood", "server down", "unavailable", "overload"],
+      "severity": "Critical",
+      "risk_score": 10,
+      "containment_steps": [
+        "Enable rate limiting immediately",
+        "Block offending IPs at the firewall",
+        "Contact your ISP for upstream filtering",
+        "Activate DDoS protection if available"
+      ],
+      "escalate": true
+    },
+    {
+      "id": "T004",
+      "type": "Malware Detection",
+      "keywords": ["malware", "virus", "trojan", "ransomware", "infected", "suspicious file"],
+      "severity": "Critical",
+      "risk_score": 10,
+      "containment_steps": [
+        "Isolate the infected machine from the network immediately",
+        "Run a full antivirus scan",
+        "Preserve disk image for forensic analysis",
+        "Reset credentials of all users on that machine"
+      ],
+      "escalate": true
+    },
+    {
+      "id": "T005",
+      "type": "Phishing",
+      "keywords": ["phishing", "suspicious email", "fake link", "credential harvesting", "spoofed"],
+      "severity": "High",
+      "risk_score": 7,
+      "containment_steps": [
+        "Block the sender domain in the mail gateway",
+        "Warn all users not to click suspicious links",
+        "Reset credentials of any affected users",
+        "Report the phishing domain to your ISP"
+      ],
+      "escalate": false
+    },
+    {
+      "id": "T006",
+      "type": "Unauthorized Access",
+      "keywords": ["unauthorized access", "privilege escalation", "admin access", "unauthorized login", "account takeover"],
+      "severity": "Critical",
+      "risk_score": 9,
+      "containment_steps": [
+        "Revoke the compromised account's access immediately",
+        "Audit all actions performed by the account",
+        "Reset all admin credentials",
+        "Enable stricter access control policies"
+      ],
+      "escalate": true
+    },
+    {
+      "id": "T007",
+      "type": "Unknown",
+      "keywords": [],
+      "severity": "Low",
+      "risk_score": 2,
+      "containment_steps": [
+        "Log the event for further investigation",
+        "Monitor the source IP for further activity",
+        "Escalate to a senior analyst for manual review"
+      ],
+      "escalate": true
+    }
+  ]
+}
